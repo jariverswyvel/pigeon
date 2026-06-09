@@ -34,10 +34,10 @@ Ambiguous cases default to **feature**.
 
 Invoke `code-reviewer` after every **feature** completes. For small fixes, run the reviewer only if the diff touched a blocking path.
 
-- **Blocking** (work is not "done" until the reviewer approves or its concerns are resolved): diff touches any of `Pigeon/Backend/**`, `Pigeon/Auth/**`, `Pigeon/Storage/**`, `Pigeon/Networking/**`, `Pigeon/Sync/**`, `.claude/**`, `Package.swift`, or any `*.entitlements` file.
-- **Advisory** (architect decides whether to act): everything else, principally `Pigeon/UI/**` view files.
+- **Blocking** (work is not "done" until the reviewer approves or its concerns are resolved): diff touches any of `Packages/PigeonAuth/**`, `Packages/PigeonStorage/**`, `Packages/PigeonGmail/**`, `Packages/PigeonSync/**`, `Pigeon/Pigeon.xcodeproj/**`, `Pigeon/Pigeon.xcconfig`, `Pigeon/OAuthClient.xcconfig`, `.claude/**`, any `Package.swift`, or any `*.entitlements` file.
+- **Advisory** (architect decides whether to act): everything else, principally `Packages/PigeonUI/**` view files, `Packages/PigeonCore/**` type changes, and `Pigeon/Pigeon/**` app shell tweaks.
 
-The exact `Pigeon/<area>/**` source-path conventions above are aspirational; until the Xcode project exists they apply to whichever files semantically match (e.g. any OAuth code is "Auth" regardless of path).
+Semantic-match still applies: any code that touches OAuth, Keychain, or token handling is "Auth" regardless of which package it ends up in. Any code that mutates the local SQLite store is "Storage." Any code that issues HTTP requests to a mail provider is "Gmail/Networking."
 
 Commit reviewer output to `docs/superpowers/reviews/YYYY-MM-DD-<slug>-review.md`.
 
@@ -54,7 +54,7 @@ Default to serial dispatch. Opt into parallel via `superpowers:using-git-worktre
 
 ## Test policy rule
 
-- **Strict TDD** for: `backend-engineer` work, view-model logic in `frontend-engineer` work, anything under `Pigeon/Backend/**`, `Pigeon/Auth/**`, `Pigeon/Storage/**`, `Pigeon/Networking/**`, `Pigeon/Sync/**`.
+- **Strict TDD** for: `backend-engineer` work, view-model logic in `frontend-engineer` work, anything under `Packages/PigeonAuth/**`, `Packages/PigeonStorage/**`, `Packages/PigeonGmail/**`, `Packages/PigeonSync/**`.
 - **Test-after** for: SwiftUI view layouts and animations.
 - Ambiguous cases default to **TDD**.
 
