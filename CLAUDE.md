@@ -58,6 +58,10 @@ Default to serial dispatch. Opt into parallel via `superpowers:using-git-worktre
 - **Test-after** for: SwiftUI view layouts and animations.
 - Ambiguous cases default to **TDD**.
 
+## Maintaining these instructions
+
+Changes to this file (`CLAUDE.md`) or to the workflow design spec are made by the architect only after explicit user direction. Treat them as **features** (spec + plan), not small fixes, because they alter the rules every future task runs under.
+
 ## Pointer
 
 The authoritative workflow design lives at `docs/superpowers/specs/2026-06-09-pigeon-agent-workflow-design.md`. When in doubt, read it.
