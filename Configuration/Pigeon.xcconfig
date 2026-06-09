@@ -1,0 +1,13 @@
+// Pigeon shared build settings.
+// Applied to the Debug and Release configurations of the Pigeon target.
+
+MACOSX_DEPLOYMENT_TARGET = 15.0
+SWIFT_VERSION = 6.0
+SWIFT_STRICT_CONCURRENCY = complete
+SWIFT_TREAT_WARNINGS_AS_ERRORS = YES
+GCC_TREAT_WARNINGS_AS_ERRORS = YES
+CLANG_WARN_DOCUMENTATION_COMMENTS = YES
+ENABLE_HARDENED_RUNTIME = YES
+
+// Include the (gitignored) OAuth client config if present.
+#include? "OAuthClient.xcconfig"

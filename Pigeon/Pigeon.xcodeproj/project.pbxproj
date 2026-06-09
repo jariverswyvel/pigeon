@@ -8,6 +8,8 @@
 
 /* Begin PBXFileReference section */
 		37F1D4CE2FD832F6009BFFEF /* Pigeon.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pigeon.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		37F1D4E02FD83442009BFFEF /* OAuthClient.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text; path = OAuthClient.xcconfig.example; sourceTree = "<group>"; };
+		37F1D4E12FD83442009BFFEF /* Pigeon.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Pigeon.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -32,6 +34,8 @@
 		37F1D4C52FD832F6009BFFEF = {
 			isa = PBXGroup;
 			children = (
+				37F1D4E02FD83442009BFFEF /* OAuthClient.xcconfig.example */,
+				37F1D4E12FD83442009BFFEF /* Pigeon.xcconfig */,
 				37F1D4D02FD832F6009BFFEF /* Pigeon */,
 				37F1D4CF2FD832F6009BFFEF /* Products */,
 			);
@@ -243,6 +247,7 @@
 		};
 		37F1D4DA2FD832F8009BFFEF /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 37F1D4E12FD83442009BFFEF /* Pigeon.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -287,6 +292,7 @@
 		};
 		37F1D4DB2FD832F8009BFFEF /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 37F1D4E12FD83442009BFFEF /* Pigeon.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;

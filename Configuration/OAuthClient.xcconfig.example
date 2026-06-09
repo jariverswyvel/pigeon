@@ -1,0 +1,11 @@
+// Copy this file to OAuthClient.xcconfig and fill in the OAUTH_CLIENT_ID
+// from your Google Cloud Console OAuth 2.0 desktop client.
+//
+// Steps:
+// 1. Go to https://console.cloud.google.com/apis/credentials
+// 2. Create OAuth client ID, application type: "Desktop app"
+// 3. Copy the client ID below, removing the "REPLACE_ME" placeholder.
+//
+// OAuthClient.xcconfig is .gitignored. Do not commit your real client ID.
+
+OAUTH_CLIENT_ID = REPLACE_ME
