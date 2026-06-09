@@ -1,5 +1,5 @@
 import Foundation
-import GRDB
+@preconcurrency import GRDB
 import PigeonCore
 
 /// Owns the SQLite connection and runs migrations.
@@ -25,4 +25,28 @@ public final class Database: Sendable {
     private init(queue: DatabaseQueue) {
         self.queue = queue
     }
+
+    /// Apply all schema migrations. Idempotent — safe to call repeatedly.
+    public func runMigrations() throws {
+        do {
+            try Self.migrator.migrate(queue)
+        } catch let error as DatabaseError {
+            throw StorageError.migrationFailed(
+                version: 1,
+                underlying: error.message ?? "DatabaseError code \(error.resultCode)"
+            )
+        } catch {
+            throw StorageError.migrationFailed(
+                version: 1,
+                underlying: "\(error)"
+            )
+        }
+    }
+
+    /// All known migrations, registered in order.
+    private static let migrator: DatabaseMigrator = {
+        var migrator = DatabaseMigrator()
+        migrator.registerMigration(MigrationV1.identifier, migrate: MigrationV1.migrate(_:))
+        return migrator
+    }()
 }

@@ -11,5 +11,11 @@ enum TestDatabase {
         try Database.inMemory()
     }
 
-    // `migrated()` is added in Task 3 once the migrator exists.
+    /// A pristine in-memory DB with all migrations applied.
+    /// The default factory for repository tests.
+    static func migrated() throws -> Database {
+        let db = try Database.inMemory()
+        try db.runMigrations()
+        return db
+    }
 }
