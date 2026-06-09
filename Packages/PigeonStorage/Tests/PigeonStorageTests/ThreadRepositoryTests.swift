@@ -47,11 +47,65 @@ final class ThreadRepositoryTests: XCTestCase {
     }
 
     func test_listSortsByLastMessageAtDescending() async throws {
-        // TEMP: depends on GRDBMessageRepository (added in Task 7). Restored there.
+        let database = try TestDatabase.migrated()
+        let (accountId, labelId) = try await setupAccountWithInboxLabel(database)
+        let repo = GRDBThreadRepository(database: database)
+        let messageRepo = GRDBMessageRepository(database: database)
+
+        let t1 = thread(account: accountId, suffix: "1", at: 1_700_000_000)
+        let t2 = thread(account: accountId, suffix: "2", at: 1_700_000_100)
+        let t3 = thread(account: accountId, suffix: "3", at: 1_700_000_050)
+        try await repo.upsert([t1, t2, t3])
+
+        // Add a message in each thread, attached to the INBOX label.
+        let messages = [t1, t2, t3].map { t in
+            Message(
+                id: MessageID("\(accountId.rawValue):msg-\(t.gmailThreadId)"),
+                accountId: accountId,
+                threadId: t.id,
+                gmailMessageId: "msg-\(t.gmailThreadId)",
+                fromAddress: nil, fromName: nil,
+                toAddresses: [], ccAddresses: [],
+                subject: t.subject, snippet: t.snippet,
+                bodyText: nil, bodyHtml: nil,
+                receivedAt: t.lastMessageAt,
+                isRead: false, isStarred: false, rawSize: nil
+            )
+        }
+        try await messageRepo.upsert(messages)
+        for m in messages {
+            try await messageRepo.addLabels(messageId: m.id, labelIds: [labelId])
+        }
+
+        let listed = try await repo.list(accountId: accountId, labelId: labelId, limit: 10)
+        XCTAssertEqual(listed.map(\.gmailThreadId), ["thr-2", "thr-3", "thr-1"])
     }
 
     func test_listRespectsLimit() async throws {
-        // TEMP: depends on GRDBMessageRepository (added in Task 7). Restored there.
+        let database = try TestDatabase.migrated()
+        let (accountId, labelId) = try await setupAccountWithInboxLabel(database)
+        let threadRepo = GRDBThreadRepository(database: database)
+        let messageRepo = GRDBMessageRepository(database: database)
+
+        for i in 0..<5 {
+            let t = thread(account: accountId, suffix: "\(i)", at: TimeInterval(1_700_000_000 + i))
+            try await threadRepo.upsert([t])
+            let m = Message(
+                id: MessageID("\(accountId.rawValue):msg-\(i)"),
+                accountId: accountId, threadId: t.id,
+                gmailMessageId: "msg-\(i)",
+                fromAddress: nil, fromName: nil,
+                toAddresses: [], ccAddresses: [],
+                subject: nil, snippet: nil, bodyText: nil, bodyHtml: nil,
+                receivedAt: t.lastMessageAt,
+                isRead: false, isStarred: false, rawSize: nil
+            )
+            try await messageRepo.upsert([m])
+            try await messageRepo.addLabels(messageId: m.id, labelIds: [labelId])
+        }
+
+        let listed = try await threadRepo.list(accountId: accountId, labelId: labelId, limit: 3)
+        XCTAssertEqual(listed.count, 3)
     }
 
     func test_delete_removesThread() async throws {
