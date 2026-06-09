@@ -26,6 +26,7 @@
       "Bash(xcodebuild:*)"
     ],
     "deny": [
+      "Bash(git branch -D:*)",
       "Bash(git push --force:*)",
       "Bash(git push -f:*)",
       "Bash(git reset --hard:*)",
