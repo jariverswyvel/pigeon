@@ -18,3 +18,6 @@ Package.resolved
 .worktrees/
 .superpowers/
 .claude/settings.local.json
+
+# OAuth client config — never commit the real client ID
+Pigeon/OAuthClient.xcconfig
