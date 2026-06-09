@@ -21,22 +21,15 @@ final class AuthCoordinatorTests: XCTestCase {
     func test_addAccount_happyPath_returnsAccountInfoAndPersistsRefreshToken() async throws {
         let (coordinator, http, store, browser) = makeCoordinator()
 
-        // Configure browser to return a valid callback. AuthCoordinator generates state internally,
-        // so we route the browser to echo the state it receives via the authorize URL.
-        browser.nextResult = .success(URL(string: "com.verswyvel.pigeon:/oauth-callback?code=auth-code&state=PLACEHOLDER")!)
+        // The coordinator generates a random state internally. The provider
+        // echoes that state back in the callback URL so the parser accepts it.
+        browser.nextResultProvider = { authorizeURL in
+            let state = URLComponents(url: authorizeURL, resolvingAgainstBaseURL: false)!
+                .queryItems!
+                .first(where: { $0.name == "state" })!.value!
+            return .success(URL(string: "com.verswyvel.pigeon:/oauth-callback?code=auth-code&state=\(state)")!)
+        }
 
-        // Run addAccount on a background task so we can intercept the authorize URL mid-flight
-        let task = Task { try await coordinator.addAccount() }
-
-        // Wait for the browser to be invoked.
-        try await Task.sleep(nanoseconds: 500_000_000)  // 500ms
-        let authorizeURL = browser.lastAuthorizeURL!
-        let state = URLComponents(url: authorizeURL, resolvingAgainstBaseURL: false)!
-            .queryItems!
-            .first(where: { $0.name == "state" })!.value!
-        browser.nextResult = .success(URL(string: "com.verswyvel.pigeon:/oauth-callback?code=auth-code&state=\(state)")!)
-
-        // Enqueue token + profile responses.
         http.enqueue(json: """
             {"access_token": "ya29.x", "expires_in": 3599, "refresh_token": "1//rt", "token_type": "Bearer"}
             """)
@@ -44,7 +37,7 @@ final class AuthCoordinatorTests: XCTestCase {
             {"emailAddress": "user@gmail.com", "historyId": "777", "messagesTotal": 0, "threadsTotal": 0}
             """)
 
-        let info = try await task.value
+        let info = try await coordinator.addAccount()
 
         XCTAssertEqual(info.email, "user@gmail.com")
         XCTAssertEqual(info.historyId, "777")
