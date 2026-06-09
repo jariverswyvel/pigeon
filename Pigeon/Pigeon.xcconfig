@@ -8,6 +8,8 @@ SWIFT_TREAT_WARNINGS_AS_ERRORS = YES
 GCC_TREAT_WARNINGS_AS_ERRORS = YES
 CLANG_WARN_DOCUMENTATION_COMMENTS = YES
 ENABLE_HARDENED_RUNTIME = YES
+SDKROOT = macosx
+SUPPORTED_PLATFORMS = macosx
 
 // Include the (gitignored) OAuth client config if present.
 #include? "OAuthClient.xcconfig"
