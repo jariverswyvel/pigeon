@@ -6,6 +6,15 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		37F12B222FD83C91009BFFEF /* PigeonCore in Frameworks */ = {isa = PBXBuildFile; productRef = 37F12B212FD83C91009BFFEF /* PigeonCore */; };
+		37F12B252FD83CA1009BFFEF /* PigeonAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 37F12B242FD83CA1009BFFEF /* PigeonAuth */; };
+		37F12B282FD83CB0009BFFEF /* PigeonGmail in Frameworks */ = {isa = PBXBuildFile; productRef = 37F12B272FD83CB0009BFFEF /* PigeonGmail */; };
+		37F12B2B2FD83CC7009BFFEF /* PigeonStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 37F12B2A2FD83CC7009BFFEF /* PigeonStorage */; };
+		37F12B2E2FD83CE4009BFFEF /* PigeonSync in Frameworks */ = {isa = PBXBuildFile; productRef = 37F12B2D2FD83CE4009BFFEF /* PigeonSync */; };
+		37F12B312FD83CF2009BFFEF /* PigeonUI in Frameworks */ = {isa = PBXBuildFile; productRef = 37F12B302FD83CF2009BFFEF /* PigeonUI */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		37F1D4CE2FD832F6009BFFEF /* Pigeon.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pigeon.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		37F1D4E02FD83442009BFFEF /* OAuthClient.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text; path = OAuthClient.xcconfig.example; sourceTree = "<group>"; };
@@ -25,6 +34,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				37F12B312FD83CF2009BFFEF /* PigeonUI in Frameworks */,
+				37F12B2B2FD83CC7009BFFEF /* PigeonStorage in Frameworks */,
+				37F12B252FD83CA1009BFFEF /* PigeonAuth in Frameworks */,
+				37F12B222FD83C91009BFFEF /* PigeonCore in Frameworks */,
+				37F12B2E2FD83CE4009BFFEF /* PigeonSync in Frameworks */,
+				37F12B282FD83CB0009BFFEF /* PigeonGmail in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -69,6 +84,12 @@
 			);
 			name = Pigeon;
 			packageProductDependencies = (
+				37F12B212FD83C91009BFFEF /* PigeonCore */,
+				37F12B242FD83CA1009BFFEF /* PigeonAuth */,
+				37F12B272FD83CB0009BFFEF /* PigeonGmail */,
+				37F12B2A2FD83CC7009BFFEF /* PigeonStorage */,
+				37F12B2D2FD83CE4009BFFEF /* PigeonSync */,
+				37F12B302FD83CF2009BFFEF /* PigeonUI */,
 			);
 			productName = Pigeon;
 			productReference = 37F1D4CE2FD832F6009BFFEF /* Pigeon.app */;
@@ -98,6 +119,14 @@
 			);
 			mainGroup = 37F1D4C52FD832F6009BFFEF;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				37F12B202FD83C91009BFFEF /* XCLocalSwiftPackageReference "../Packages/PigeonCore" */,
+				37F12B232FD83CA1009BFFEF /* XCLocalSwiftPackageReference "../Packages/PigeonAuth" */,
+				37F12B262FD83CB0009BFFEF /* XCLocalSwiftPackageReference "Packages/PigeonGmail" */,
+				37F12B292FD83CC7009BFFEF /* XCLocalSwiftPackageReference "Packages/PigeonStorage" */,
+				37F12B2C2FD83CE4009BFFEF /* XCLocalSwiftPackageReference "Packages/PigeonSync" */,
+				37F12B2F2FD83CF2009BFFEF /* XCLocalSwiftPackageReference "Packages/PigeonUI" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 37F1D4CF2FD832F6009BFFEF /* Products */;
 			projectDirPath = "";
@@ -357,6 +386,60 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		37F12B202FD83C91009BFFEF /* XCLocalSwiftPackageReference "../Packages/PigeonCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/PigeonCore;
+		};
+		37F12B232FD83CA1009BFFEF /* XCLocalSwiftPackageReference "../Packages/PigeonAuth" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/PigeonAuth;
+		};
+		37F12B262FD83CB0009BFFEF /* XCLocalSwiftPackageReference "Packages/PigeonGmail" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/PigeonGmail;
+		};
+		37F12B292FD83CC7009BFFEF /* XCLocalSwiftPackageReference "Packages/PigeonStorage" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/PigeonStorage;
+		};
+		37F12B2C2FD83CE4009BFFEF /* XCLocalSwiftPackageReference "Packages/PigeonSync" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/PigeonSync;
+		};
+		37F12B2F2FD83CF2009BFFEF /* XCLocalSwiftPackageReference "Packages/PigeonUI" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/PigeonUI;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		37F12B212FD83C91009BFFEF /* PigeonCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PigeonCore;
+		};
+		37F12B242FD83CA1009BFFEF /* PigeonAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PigeonAuth;
+		};
+		37F12B272FD83CB0009BFFEF /* PigeonGmail */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PigeonGmail;
+		};
+		37F12B2A2FD83CC7009BFFEF /* PigeonStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PigeonStorage;
+		};
+		37F12B2D2FD83CE4009BFFEF /* PigeonSync */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PigeonSync;
+		};
+		37F12B302FD83CF2009BFFEF /* PigeonUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PigeonUI;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 37F1D4C62FD832F6009BFFEF /* Project object */;
 }
