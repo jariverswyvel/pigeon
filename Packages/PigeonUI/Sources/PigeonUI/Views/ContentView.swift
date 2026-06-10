@@ -1,5 +1,6 @@
 import SwiftUI
 import PigeonCore
+import PigeonSync
 
 public struct ContentView: View {
     @State private var appVM: AppViewModel
@@ -49,6 +50,15 @@ public struct ContentView: View {
         }
         .task {
             try? await sidebarVM.refresh()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .pigeonAccountListChanged)) { _ in
+            Task { try? await sidebarVM.refresh() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .pigeonNewMessagesArrived)) { _ in
+            Task {
+                try? await sidebarVM.refresh()
+                await reloadThreads()
+            }
         }
     }
 

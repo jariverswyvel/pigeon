@@ -108,6 +108,7 @@ struct PigeonApp: App {
                             )
                             try await container.syncManager.runInitialIfNeeded(accountId: accountId)
                             await container.syncManager.startAll()
+                            NotificationCenter.default.post(name: .pigeonAccountListChanged, object: nil)
                         } catch {
                             let masked = Self.maskEmail(result.email)
                             appLogger.error("Initial sync failed after add for \(masked, privacy: .public): \(String(describing: error), privacy: .public)")
@@ -164,6 +165,7 @@ struct PigeonApp: App {
                     }
                 }
                 await c.syncManager.startAll()
+                NotificationCenter.default.post(name: .pigeonAccountListChanged, object: nil)
             }
         } catch {
             startupError = "\(error)"
