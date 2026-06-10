@@ -11,5 +11,9 @@ ENABLE_HARDENED_RUNTIME = YES
 SDKROOT = macosx
 SUPPORTED_PLATFORMS = macosx
 
+// Custom Info.plist with OAUTH_CLIENT_ID + CFBundleURLTypes.
+// GENERATE_INFOPLIST_FILE=YES merges auto-generated standard keys on top.
+INFOPLIST_FILE = Pigeon/Info.plist
+
 // Include the (gitignored) OAuth client config if present.
 #include? "OAuthClient.xcconfig"
