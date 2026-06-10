@@ -122,10 +122,10 @@
 			packageReferences = (
 				37F12B202FD83C91009BFFEF /* XCLocalSwiftPackageReference "../Packages/PigeonCore" */,
 				37F12B232FD83CA1009BFFEF /* XCLocalSwiftPackageReference "../Packages/PigeonAuth" */,
-				37F12B262FD83CB0009BFFEF /* XCLocalSwiftPackageReference "Packages/PigeonGmail" */,
-				37F12B292FD83CC7009BFFEF /* XCLocalSwiftPackageReference "Packages/PigeonStorage" */,
-				37F12B2C2FD83CE4009BFFEF /* XCLocalSwiftPackageReference "Packages/PigeonSync" */,
-				37F12B2F2FD83CF2009BFFEF /* XCLocalSwiftPackageReference "Packages/PigeonUI" */,
+				37F12B262FD83CB0009BFFEF /* XCLocalSwiftPackageReference "../Packages/PigeonGmail" */,
+				37F12B292FD83CC7009BFFEF /* XCLocalSwiftPackageReference "../Packages/PigeonStorage" */,
+				37F12B2C2FD83CE4009BFFEF /* XCLocalSwiftPackageReference "../Packages/PigeonSync" */,
+				37F12B2F2FD83CF2009BFFEF /* XCLocalSwiftPackageReference "../Packages/PigeonUI" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 37F1D4CF2FD832F6009BFFEF /* Products */;
@@ -280,12 +280,23 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Pigeon/Pigeon.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = RMWEPPJGHU;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = NO;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
@@ -308,12 +319,23 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Pigeon/Pigeon.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = RMWEPPJGHU;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = NO;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
@@ -362,19 +384,19 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../Packages/PigeonAuth;
 		};
-		37F12B262FD83CB0009BFFEF /* XCLocalSwiftPackageReference "Packages/PigeonGmail" */ = {
+		37F12B262FD83CB0009BFFEF /* XCLocalSwiftPackageReference "../Packages/PigeonGmail" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../Packages/PigeonGmail;
 		};
-		37F12B292FD83CC7009BFFEF /* XCLocalSwiftPackageReference "Packages/PigeonStorage" */ = {
+		37F12B292FD83CC7009BFFEF /* XCLocalSwiftPackageReference "../Packages/PigeonStorage" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../Packages/PigeonStorage;
 		};
-		37F12B2C2FD83CE4009BFFEF /* XCLocalSwiftPackageReference "Packages/PigeonSync" */ = {
+		37F12B2C2FD83CE4009BFFEF /* XCLocalSwiftPackageReference "../Packages/PigeonSync" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../Packages/PigeonSync;
 		};
-		37F12B2F2FD83CF2009BFFEF /* XCLocalSwiftPackageReference "Packages/PigeonUI" */ = {
+		37F12B2F2FD83CF2009BFFEF /* XCLocalSwiftPackageReference "../Packages/PigeonUI" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../Packages/PigeonUI;
 		};
