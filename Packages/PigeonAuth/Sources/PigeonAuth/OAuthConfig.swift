@@ -18,7 +18,7 @@ public struct OAuthConfig: Sendable {
     public static func pigeonGmail(clientId: String) -> OAuthConfig {
         OAuthConfig(
             clientId: clientId,
-            redirectURI: "com.verswyvel.pigeon:/oauth-callback",
+            redirectURI: "com.verswyvel.Pigeon:/oauth-callback",
             scopes: [
                 "https://www.googleapis.com/auth/gmail.readonly",
                 "https://www.googleapis.com/auth/gmail.modify",

@@ -6,7 +6,7 @@ import Foundation
 public protocol BrowserAuthSession: Sendable {
     /// Open `authorizeURL` in the system browser, wait for the user to
     /// complete or cancel, return the callback URL (e.g.
-    /// `com.verswyvel.pigeon:/oauth-callback?code=...&state=...`).
+    /// `com.verswyvel.Pigeon:/oauth-callback?code=...&state=...`).
     func authenticate(
         authorizeURL: URL,
         callbackURLScheme: String

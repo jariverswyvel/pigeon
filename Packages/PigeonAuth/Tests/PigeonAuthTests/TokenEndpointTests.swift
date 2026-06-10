@@ -31,7 +31,7 @@ final class TokenEndpointTests: XCTestCase {
         XCTAssertEqual(body["code"], "auth-code-xyz")
         XCTAssertEqual(body["code_verifier"], "verifier-abc")
         XCTAssertEqual(body["client_id"], "test-client-id")
-        XCTAssertEqual(body["redirect_uri"], "com.verswyvel.pigeon:/oauth-callback")
+        XCTAssertEqual(body["redirect_uri"], "com.verswyvel.Pigeon:/oauth-callback")
     }
 
     func test_exchangeCode_throwsOnNon200() async throws {

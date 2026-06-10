@@ -1,6 +1,6 @@
 import Foundation
 
-/// Parses the OAuth callback URL (e.g. `com.verswyvel.pigeon:/oauth-callback?code=...&state=...`).
+/// Parses the OAuth callback URL (e.g. `com.verswyvel.Pigeon:/oauth-callback?code=...&state=...`).
 /// Returns the authorization code on success; throws `AuthError` on any failure mode.
 public enum URLCallbackParser {
     public static func parse(_ url: URL, expectedState: String) throws -> String {

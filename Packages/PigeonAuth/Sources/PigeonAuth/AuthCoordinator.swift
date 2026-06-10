@@ -43,7 +43,7 @@ public final class AuthCoordinator: @unchecked Sendable {
         let authorizeURL = try buildAuthorizeURL(state: state, codeChallenge: pkce.challenge)
         let callbackURL = try await browser.authenticate(
             authorizeURL: authorizeURL,
-            callbackURLScheme: "com.verswyvel.pigeon"
+            callbackURLScheme: "com.verswyvel.Pigeon"
         )
 
         let code = try URLCallbackParser.parse(callbackURL, expectedState: state)

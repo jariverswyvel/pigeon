@@ -27,7 +27,7 @@ final class AuthCoordinatorTests: XCTestCase {
             let state = URLComponents(url: authorizeURL, resolvingAgainstBaseURL: false)!
                 .queryItems!
                 .first(where: { $0.name == "state" })!.value!
-            return .success(URL(string: "com.verswyvel.pigeon:/oauth-callback?code=auth-code&state=\(state)")!)
+            return .success(URL(string: "com.verswyvel.Pigeon:/oauth-callback?code=auth-code&state=\(state)")!)
         }
 
         http.enqueue(json: """
