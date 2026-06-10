@@ -1,8 +1,14 @@
 import SwiftUI
+import os
 import PigeonCore
 import PigeonAuth
 import PigeonSync
 import PigeonUI
+
+/// Module-scoped logger so non-isolated contexts (Tasks) can log without
+/// capturing the App struct. Never log tokens, refresh tokens, or full
+/// email addresses — mask the local-part if needed for debugging.
+let appLogger = Logger(subsystem: "com.verswyvel.Pigeon", category: "app")
 
 @main
 struct PigeonApp: App {
@@ -103,6 +109,8 @@ struct PigeonApp: App {
                             try await container.syncManager.runInitialIfNeeded(accountId: accountId)
                             await container.syncManager.startAll()
                         } catch {
+                            let masked = Self.maskEmail(result.email)
+                            appLogger.error("Initial sync failed after add for \(masked, privacy: .public): \(String(describing: error), privacy: .public)")
                             startupError = "Initial sync failed: \(error)"
                         }
                     }
@@ -131,10 +139,29 @@ struct PigeonApp: App {
             // On launch: register any persisted accounts with the sync manager
             // and kick off initial sync + polling.
             Task {
-                let accounts = (try? await c.accounts.all()) ?? []
+                let accounts: [Account]
+                do {
+                    accounts = try await c.accounts.all()
+                } catch {
+                    appLogger.error("Failed to load accounts at startup: \(String(describing: error), privacy: .public)")
+                    await MainActor.run {
+                        startupError = "Failed to load accounts: \(error)"
+                    }
+                    return
+                }
                 for account in accounts {
                     await c.syncManager.registerAccount(accountId: account.id, email: account.email)
-                    try? await c.syncManager.runInitialIfNeeded(accountId: account.id)
+                    do {
+                        try await c.syncManager.runInitialIfNeeded(accountId: account.id)
+                    } catch {
+                        // Mask local-part of email for logging; never log full address.
+                        let masked = Self.maskEmail(account.email)
+                        appLogger.error("Initial sync failed for \(masked, privacy: .public): \(String(describing: error), privacy: .public)")
+                        await MainActor.run {
+                            startupError = "Initial sync failed for \(account.email): \(error)"
+                        }
+                        continue
+                    }
                 }
                 await c.syncManager.startAll()
             }
@@ -153,5 +180,15 @@ struct PigeonApp: App {
         @unknown default:
             break
         }
+    }
+
+    /// Mask an email address for logging — never log the full local-part.
+    /// `jane.doe@example.com` -> `j***@example.com`.
+    static func maskEmail(_ email: String) -> String {
+        guard let at = email.firstIndex(of: "@") else { return "***" }
+        let local = email[..<at]
+        let domain = email[at...]
+        let first = local.first.map(String.init) ?? ""
+        return "\(first)***\(domain)"
     }
 }
