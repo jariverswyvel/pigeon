@@ -25,27 +25,33 @@ public final class ASWebAuthenticationBrowserSession: NSObject, BrowserAuthSessi
         authorizeURL: URL,
         callbackURLScheme: String
     ) async throws -> URL {
-        try await withCheckedThrowingContinuation { continuation in
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<URL, any Error>) in
+            // Declared OUTSIDE the Task { @MainActor in } scope so it does not
+            // inherit MainActor isolation. ASWebAuthenticationSession invokes
+            // this from an XPC reply queue under Swift 6; if the closure were
+            // MainActor-isolated, the runtime executor check would trap.
+            @Sendable func handleCallback(_ callbackURL: URL?, _ error: (any Error)?) {
+                if let error = error {
+                    if let asError = error as? ASWebAuthenticationSessionError,
+                       asError.code == .canceledLogin {
+                        continuation.resume(throwing: AuthError.userCancelled)
+                    } else {
+                        continuation.resume(throwing: error)
+                    }
+                    return
+                }
+                guard let callbackURL = callbackURL else {
+                    continuation.resume(throwing: AuthError.missingCodeInCallback)
+                    return
+                }
+                continuation.resume(returning: callbackURL)
+            }
             Task { @MainActor in
                 let session = ASWebAuthenticationSession(
                     url: authorizeURL,
-                    callbackURLScheme: callbackURLScheme
-                ) { callbackURL, error in
-                    if let error = error {
-                        if let asError = error as? ASWebAuthenticationSessionError,
-                           asError.code == .canceledLogin {
-                            continuation.resume(throwing: AuthError.userCancelled)
-                        } else {
-                            continuation.resume(throwing: error)
-                        }
-                        return
-                    }
-                    guard let callbackURL = callbackURL else {
-                        continuation.resume(throwing: AuthError.missingCodeInCallback)
-                        return
-                    }
-                    continuation.resume(returning: callbackURL)
-                }
+                    callbackURLScheme: callbackURLScheme,
+                    completionHandler: handleCallback
+                )
                 session.presentationContextProvider = self
                 session.prefersEphemeralWebBrowserSession = false
                 _ = session.start()
