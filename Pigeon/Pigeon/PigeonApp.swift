@@ -79,15 +79,32 @@ struct PigeonApp: App {
                         )
                     })
                 },
-                onAccountAdded: { email in
-                    // Find the just-inserted account and register it with the sync manager,
-                    // then run InitialSync.
+                onAccountAdded: { result in
+                    // AuthCoordinator.addAccount() leaves Account-row creation to the
+                    // caller. Insert the new row here, then register it with the sync
+                    // manager and kick off initial sync.
                     Task {
-                        let all = try await container.accounts.all()
-                        guard let account = all.first(where: { $0.email == email }) else { return }
-                        await container.syncManager.registerAccount(accountId: account.id, email: email)
-                        try await container.syncManager.runInitialIfNeeded(accountId: account.id)
-                        await container.syncManager.startAll()
+                        let accountId = AccountID(UUID().uuidString)
+                        let account = Account(
+                            id: accountId,
+                            email: result.email,
+                            displayName: nil,
+                            provider: .gmail,
+                            historyId: result.historyId,
+                            lastFullSyncAt: nil,
+                            createdAt: Date()
+                        )
+                        do {
+                            try await container.accounts.insert(account)
+                            await container.syncManager.registerAccount(
+                                accountId: accountId,
+                                email: result.email
+                            )
+                            try await container.syncManager.runInitialIfNeeded(accountId: accountId)
+                            await container.syncManager.startAll()
+                        } catch {
+                            startupError = "Initial sync failed: \(error)"
+                        }
                     }
                 }
             )

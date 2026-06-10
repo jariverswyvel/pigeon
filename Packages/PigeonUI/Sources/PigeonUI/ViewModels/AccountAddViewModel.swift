@@ -17,7 +17,11 @@ public struct AccountAddResult: Sendable {
 public final class AccountAddViewModel {
     public private(set) var isWorking: Bool = false
     public private(set) var error: UserFacingError?
-    public private(set) var addedEmail: String?
+    public private(set) var addedResult: AccountAddResult?
+
+    /// Convenience accessor preserved for compatibility with existing callers
+    /// that only care about the email side of `addedResult`.
+    public var addedEmail: String? { addedResult?.email }
 
     private let addAccountImpl: @Sendable () async throws -> AccountAddResult
 
@@ -30,7 +34,7 @@ public final class AccountAddViewModel {
         error = nil
         do {
             let result = try await addAccountImpl()
-            addedEmail = result.email
+            addedResult = result
         } catch let err as any PigeonError {
             error = err.userFacing
         } catch {
@@ -46,6 +50,6 @@ public final class AccountAddViewModel {
     public func reset() {
         isWorking = false
         error = nil
-        addedEmail = nil
+        addedResult = nil
     }
 }

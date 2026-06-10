@@ -2,12 +2,12 @@ import SwiftUI
 
 public struct AccountAddSheet: View {
     @Bindable var viewModel: AccountAddViewModel
-    let onComplete: (String) -> Void
+    let onComplete: (AccountAddResult) -> Void
     let onCancel: () -> Void
 
     public init(
         viewModel: AccountAddViewModel,
-        onComplete: @escaping (String) -> Void,
+        onComplete: @escaping (AccountAddResult) -> Void,
         onCancel: @escaping () -> Void
     ) {
         self.viewModel = viewModel
@@ -36,8 +36,8 @@ public struct AccountAddSheet: View {
                 Button("Sign in with Google") {
                     Task {
                         await viewModel.start()
-                        if let email = viewModel.addedEmail {
-                            onComplete(email)
+                        if let result = viewModel.addedResult {
+                            onComplete(result)
                         }
                     }
                 }

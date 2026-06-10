@@ -10,7 +10,7 @@ public struct PigeonRootView: View {
     private let threadDetail: ThreadDetailViewModel
     private let accountAddVMFactory: @MainActor () -> AccountAddViewModel
     private let replyComposerVMFactory: @MainActor (ReplyPrefill) -> ReplyComposerViewModel
-    private let onAccountAdded: @MainActor (String) async -> Void
+    private let onAccountAdded: @MainActor (AccountAddResult) async -> Void
 
     // MARK: - State
     @State private var appVM = AppViewModel()
@@ -23,7 +23,7 @@ public struct PigeonRootView: View {
         threadDetail: ThreadDetailViewModel,
         accountAddVMFactory: @escaping @MainActor () -> AccountAddViewModel,
         replyComposerVMFactory: @escaping @MainActor (ReplyPrefill) -> ReplyComposerViewModel,
-        onAccountAdded: @escaping @MainActor (String) async -> Void
+        onAccountAdded: @escaping @MainActor (AccountAddResult) async -> Void
     ) {
         self.sidebarVM = sidebar
         self.threadList = threadList
@@ -58,8 +58,8 @@ public struct PigeonRootView: View {
         )) { presentation in
             AccountAddSheet(
                 viewModel: presentation.viewModel,
-                onComplete: { email in
-                    Task { await onAccountAdded(email) }
+                onComplete: { result in
+                    Task { await onAccountAdded(result) }
                     addAccountVM = nil
                 },
                 onCancel: { addAccountVM = nil }

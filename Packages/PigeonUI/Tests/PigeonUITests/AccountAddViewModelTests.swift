@@ -17,6 +17,8 @@ final class AccountAddViewModelTests: XCTestCase {
 
         XCTAssertTrue(addCalledBox.value)
         XCTAssertEqual(vm.addedEmail, "u@gmail.com")
+        XCTAssertEqual(vm.addedResult?.email, "u@gmail.com")
+        XCTAssertEqual(vm.addedResult?.historyId, "100")
         XCTAssertNil(vm.error)
         XCTAssertFalse(vm.isWorking)
     }
@@ -36,6 +38,7 @@ final class AccountAddViewModelTests: XCTestCase {
 
         XCTAssertEqual(vm.error?.title, "Sign-in failed")
         XCTAssertNil(vm.addedEmail)
+        XCTAssertNil(vm.addedResult)
         XCTAssertFalse(vm.isWorking)
     }
 
