@@ -7,13 +7,13 @@ import PigeonSync
 /// Owned by the app target; created in `PigeonApp.init`.
 @MainActor
 final class NewMailNotifier {
-    private var observer: NSObjectProtocol?
+    nonisolated(unsafe) private var observer: NSObjectProtocol?
 
     init() {
         Task {
             // Request authorization on first launch (no-op if already granted).
             let center = UNUserNotificationCenter.current()
-            _ = try? await center.requestAuthorization(options: [.banner, .sound])
+            _ = try? await center.requestAuthorization(options: [.alert, .sound])
         }
 
         observer = NotificationCenter.default.addObserver(
