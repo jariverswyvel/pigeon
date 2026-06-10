@@ -11,7 +11,8 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../PigeonCore"),
-        .package(path: "../PigeonSync")
+        .package(path: "../PigeonSync"),
+        .package(path: "../PigeonStorage")
     ],
     targets: [
         .target(
@@ -21,7 +22,13 @@ let package = Package(
                 "PigeonSync"
             ]
         ),
-        .testTarget(name: "PigeonUITests", dependencies: ["PigeonUI"])
+        .testTarget(
+            name: "PigeonUITests",
+            dependencies: [
+                "PigeonUI",
+                "PigeonStorage"
+            ]
+        )
     ],
     swiftLanguageModes: [.v6]
 )
