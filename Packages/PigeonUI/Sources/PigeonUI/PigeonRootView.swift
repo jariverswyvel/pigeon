@@ -52,27 +52,39 @@ public struct PigeonRootView: View {
                 replyComposerVM = replyComposerVMFactory(prefill)
             }
         )
-        .sheet(item: Binding<AccountAddPresentation?>(
-            get: { addAccountVM.map(AccountAddPresentation.init) },
-            set: { if $0 == nil { addAccountVM = nil } }
-        )) { presentation in
-            AccountAddSheet(
-                viewModel: presentation.viewModel,
-                onComplete: { result in
-                    Task { await onAccountAdded(result) }
-                    addAccountVM = nil
-                },
-                onCancel: { addAccountVM = nil }
-            )
+        // Sheets use `.sheet(isPresented:)` with a Bool derived from the
+        // optional view-model state. The earlier `.sheet(item:)` approach
+        // wrapped the VM in a struct whose `id = UUID()` was regenerated on
+        // every body re-eval, which SwiftUI interprets as "this is a
+        // different sheet" — and could dismiss and re-present the sheet on
+        // unrelated state changes, aborting the OAuth session or the reply
+        // composer mid-typing. The view-model identity itself is the source
+        // of truth: setting it back to nil dismisses; non-nil presents.
+        .sheet(isPresented: Binding<Bool>(
+            get: { addAccountVM != nil },
+            set: { if !$0 { addAccountVM = nil } }
+        )) {
+            if let vm = addAccountVM {
+                AccountAddSheet(
+                    viewModel: vm,
+                    onComplete: { result in
+                        Task { await onAccountAdded(result) }
+                        addAccountVM = nil
+                    },
+                    onCancel: { addAccountVM = nil }
+                )
+            }
         }
-        .sheet(item: Binding<ReplyComposerPresentation?>(
-            get: { replyComposerVM.map(ReplyComposerPresentation.init) },
-            set: { if $0 == nil { replyComposerVM = nil } }
-        )) { presentation in
-            ReplyComposerSheet(
-                viewModel: presentation.viewModel,
-                onDismiss: { replyComposerVM = nil }
-            )
+        .sheet(isPresented: Binding<Bool>(
+            get: { replyComposerVM != nil },
+            set: { if !$0 { replyComposerVM = nil } }
+        )) {
+            if let vm = replyComposerVM {
+                ReplyComposerSheet(
+                    viewModel: vm,
+                    onDismiss: { replyComposerVM = nil }
+                )
+            }
         }
     }
 
@@ -83,14 +95,3 @@ public struct PigeonRootView: View {
     }
 }
 
-// MARK: - Identifiable wrappers for .sheet(item:)
-
-private struct AccountAddPresentation: Identifiable {
-    let id = UUID()
-    let viewModel: AccountAddViewModel
-}
-
-private struct ReplyComposerPresentation: Identifiable {
-    let id = UUID()
-    let viewModel: ReplyComposerViewModel
-}
